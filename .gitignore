@@ -30,6 +30,9 @@ laravel_app/.env.*
 /laravel_app/storage/app/private/exports/*
 !/laravel_app/storage/app/private/exports/.gitkeep
 
+# Local preview SQLite DB
+/laravel_app/database/*.sqlite
+
 # OS & editor files
 .DS_Store
 Thumbs.db

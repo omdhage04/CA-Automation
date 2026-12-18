@@ -1,0 +1,14 @@
+.git
+.gitignore
+laravel_app/vendor
+laravel_app/.env
+laravel_app/.env.*
+!laravel_app/.env.example
+laravel_app/database/*.sqlite
+laravel_app/database.zip
+htdocs/index.zip
+node_modules
+.vscode
+.idea
+.DS_Store
+Thumbs.db
