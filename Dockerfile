@@ -57,8 +57,16 @@ RUN composer install --no-dev --optimize-autoloader --no-interaction \
 
 EXPOSE 8080
 
-# Bind Apache to Render's $PORT at startup
+# Bind Apache to Render's $PORT, prepare SQLite if used, and run migrations at startup
 CMD sh -c "PORT=\${PORT:-8080}; \
     sed -i \"s/Listen 80/Listen \${PORT}/g\" /etc/apache2/ports.conf; \
     sed -i \"s/<VirtualHost \\*:80>/<VirtualHost *:\${PORT}>/g\" /etc/apache2/sites-available/000-default.conf; \
+    if [ -z \"\${DB_CONNECTION}\" ]; then export DB_CONNECTION=sqlite; fi; \
+    if [ \"\${DB_CONNECTION}\" = \"sqlite\" ]; then \
+        touch /var/www/laravel_app/database/database.sqlite; \
+        chown www-data:www-data /var/www/laravel_app/database /var/www/laravel_app/database/database.sqlite; \
+        chmod 775 /var/www/laravel_app/database; \
+        chmod 664 /var/www/laravel_app/database/database.sqlite; \
+    fi; \
+    php /var/www/laravel_app/artisan migrate --force || echo 'Migration skipped or failed'; \
     exec apache2-foreground"
